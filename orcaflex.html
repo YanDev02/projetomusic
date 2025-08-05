@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>OrcaFlex Music</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #1DB954;
+    }
+    h2 {
+      font-size: 1.8em;
+      margin-top: 30px;
+    }
+    hr {
+      border: 1px solid #1DB954;
+      width: 50%;
+      margin: 30px auto;
+    }
+    .playlist {
+      margin-top: 30px;
+    }
+    .music-item {
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px auto;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .album-cover {
+      width: 200px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 15px;
+    }
+    .play-btn {
+      background-color: #1DB954;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s;
+      margin-top: 15px;
+    }
+    .play-btn:hover {
+      background-color: #1aa34a;
+    }
+    #waveform {
+      background-color: #222;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <h1>Seja bem-vindo à OrcaFlex Music</h1>
+  <p>Aqui você encontrará os melhores hits do ano 🔥</p>
+
+  <hr />
+
+  <h2>Playlist de Sucessos</h2>
+
+  <div class="playlist">
+    <div class="music-item">
+      <img src="bruninho.jpeg" alt="Capa do álbum Bruninho - Salmos 150" class="album-cover" />
+      <span>🎵 Salmos 150</span>
+      <audio id="audio1" src="Salmos150.mp3"></audio>
+      <button class="play-btn" id="btnPlay" onclick="togglePlay()">▶ Play</button>
+      <canvas id="waveform" width="300" height="100"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio1');
+    const btnPlay = document.getElementById('btnPlay');
+    const canvas = document.getElementById('waveform');
+    const ctx = canvas.getContext('2d');
+
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const analyser = audioContext.createAnalyser();
+
+    const bufferLength = analyser.fftSize = 2048;
+    const dataArray = new Uint8Array(bufferLength);
+
+    let source;
+
+    function draw() {
+      requestAnimationFrame(draw);
+
+      analyser.getByteTimeDomainData(dataArray);
+
+      ctx.fillStyle = '#222';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#1DB954';
+
+      ctx.beginPath();
+
+      const sliceWidth = canvas.width / bufferLength;
+      let x = 0;
+
+      for(let i = 0; i < bufferLength; i++) {
+        const v = dataArray[i] / 128.0;
+        const y = v * canvas.height / 2;
+
+        if(i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+
+        x += sliceWidth;
+      }
+
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+    }
+
+    function togglePlay() {
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+
+      if (!source) {
+        source = audioContext.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioContext.destination);
+      }
+
+      if (audio.paused) {
+        audio.play();
+        btnPlay.innerHTML = '❚❚ Pause';
+        draw();
+      } else {
+        audio.pause();
+        btnPlay.innerHTML = '▶ Play';
+      }
+    }
+
+    audio.addEventListener('ended', () => {
+      btnPlay.innerHTML = '▶ Play';
+    });
+  </script>
+</body>
+</html>

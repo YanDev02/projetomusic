@@ -1,0 +1,68 @@
+body {
+  background-color: #121212;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px;
+}
+
+h1 {
+  font-size: 2.5em;
+  color: #1DB954; /* Verde Spotify */
+}
+
+h2 {
+  font-size: 1.8em;
+  margin-top: 30px;
+}
+
+hr {
+  border: 1px solid #1DB954;
+  width: 50%;
+  margin: 30px auto;
+}
+
+.playlist {
+  margin-top: 30px;
+}
+
+.music-item {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px auto;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album-cover {
+  width: 200px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  margin-bottom: 15px;
+}
+
+.play-btn {
+  background-color: #1DB954;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s;
+  margin-top: 15px;
+}
+
+.play-btn:hover {
+  background-color: #1aa34a; /* Efeito hover */
+}
+
+#waveform {
+  background-color: #222;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
